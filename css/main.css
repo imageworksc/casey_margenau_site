@@ -391,7 +391,6 @@ body { margin: 0; }
    on top, a small label, then the text. No boxes, fills or shadows. */
 .cols { display: grid; gap: clamp(3.2rem, 5vw, 6.4rem); }
 .cols--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* stacked: one item per row, hairlines only between items */
 .cols--stack { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 80rem; }
 .cols--stack .col { padding: 2.4rem 0; }
@@ -407,9 +406,8 @@ body { margin: 0; }
 .cm-section.dark .col-label { color: #fff; }
 .cm-section.dark .col p { font-size: var(--text-md); line-height: var(--lh-md); color: rgba(255,255,255,0.65); }
 /* major columns: no top rules; one hairline runs between the two columns */
-.cols--major { gap: 0; }
+.cols--major { gap: 0; grid-template-rows: repeat(5, auto); }
 /* the columns share one row grid (icon, label, title, copy, link), so both links start on the same line */
-.cols--major { grid-template-rows: repeat(5, auto); }
 .cols--major .col { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; justify-items: start; padding: 0; border-top: 0; }
 .cols--major .col:first-child { padding-right: clamp(3.2rem, 5vw, 6.4rem); }
 .cols--major .col + .col { padding-left: clamp(3.2rem, 5vw, 6.4rem); border-left: 0.1rem solid var(--line-2); }
@@ -447,8 +445,8 @@ body { margin: 0; }
 .pillars-list li {
   display: flex; align-items: center; gap: 1.6rem; padding: 1.4rem 0; border-bottom: 0.1rem solid var(--line-2);
   font-size: clamp(2rem, 1.8vw, 2.6rem); line-height: 1.2; font-weight: 300; letter-spacing: var(--h-track); color: var(--navy);
+  counter-increment: pillar;
 }
-.pillars-list li { counter-increment: pillar; }
 .pillars-list li::before {
   content: counter(pillar); flex: none; width: 2.4rem;
   font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--cr);
@@ -773,10 +771,10 @@ body { margin: 0; }
     font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 300; letter-spacing: 0.12em;
   }
   .nav-links a::after { content: '→'; color: #aab4cc; transition: transform .35s var(--ease-out); }
-  .nav-links a span { color: #fff; transform: none !important; }
+  .nav-links a span { color: #fff; }
   .nav-links a span::after { display: none; }
   .nav-links a:hover::after { transform: translateX(0.6rem); }
-  .nav-links a:hover span { color: #aab4cc; }
+  .nav-links a:hover span { transform: none; color: #aab4cc; }
   .nav-btn {
     align-self: stretch; justify-content: center; max-width: 51.2rem; padding: 1.7rem 2.4rem;
     background: var(--cr); border-color: var(--cr);
@@ -817,7 +815,7 @@ body { margin: 0; }
 
 /* ── small tablet (≤820): sell/buy stack, hero sizes to its content ── */
 @media (max-width: 820px) {
-  .cols--2, .cols--3 { grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+  .cols--2 { grid-template-columns: minmax(0, 1fr); gap: 4rem; }
   /* sell / buy stack: the divider turns horizontal */
   .cols--major { gap: 0; }
   .cols--major .col:first-child { padding: 0 0 4rem; }
