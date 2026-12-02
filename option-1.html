@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=20261130a">
+<link rel="stylesheet" href="css/main.css?v=20261202a">
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -36,7 +36,7 @@
     </a>
     <div class="nav-r" id="nav-menu">
       <ul class="nav-links">
-        <li><a href="#"><span data-txt="About">About</span></a></li>
+        <li><a href="#" aria-current="page"><span data-txt="About">About</span></a></li>
         <li><a href="#"><span data-txt="Sell">Sell</span></a></li>
         <li><a href="#"><span data-txt="Buy">Buy</span></a></li>
         <li><a href="#"><span data-txt="Listings">Listings</span></a></li>
@@ -52,18 +52,20 @@
 
 <main id="cm-main" class="html-wrapper">
 
-<!-- HERO — headline, three-part promise, CTAs -->
+<!-- HERO — slim subpage header: breadcrumb, headline, promise -->
 <section class="hero">
   <div class="hero-bg hero-bg--stone" data-parallax="0.15"></div>
   <div class="hero-glow"></div>
   <div class="hero-inner">
     <div class="hero-l-in">
+      <nav class="crumbs reveal in" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">About</li>
+        </ol>
+      </nav>
       <h1 class="reveal in d1">Casey Margenau Fine Homes. <strong>The Difference Is in How We <em>Work.</em></strong></h1>
       <p class="hero-promise reveal in d2">Independent by choice, personal by design, backed by a dedicated team of luxury real estate professionals.</p>
-      <div class="hero-ctas reveal in d3">
-        <a href="#" class="btn btn-cr" data-cta="seller-consult">Discuss Selling Your Home</a>
-        <a href="#" class="btn btn-outline-w" data-cta="team">Meet Our Team</a>
-      </div>
     </div>
   </div>
 </section>
