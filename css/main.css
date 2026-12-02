@@ -24,7 +24,7 @@
    1rem = 10px (see Base); above 1920px the root scales with the viewport,
    so 4K / 5K keep the same layout at a larger size. Media queries are in px.
    No inline styles: JS only sets custom properties for continuous values
-   (--parallax-y, --slide, --testi-h, --mx/--my) and toggles classes.
+   (--slide, --testi-h, --mx/--my) and toggles classes.
    ========================================================================== */
 
 
@@ -233,10 +233,6 @@ body { margin: 0; }
 
 @keyframes riseIn    { from { opacity: 0; transform: translateY(2.8rem); } to { opacity: 1; transform: none; } }
 @keyframes fadeIn    { from { opacity: 0; } to { opacity: 1; } }
-@keyframes floatGlow {
-  0%,100% { transform: translate(0,0) scale(1); opacity: .9; }
-  50%     { transform: translate(-3%, 4%) scale(1.08); opacity: 1; }
-}
 
 
 /* ══════════ 5. NAV ══════════ */
@@ -312,46 +308,15 @@ body { margin: 0; }
 
 
 /* ══════════ 6. HERO ══════════
-   A slim subpage header, not a full-screen opener: about 60% of the
-   screen, breadcrumb over the headline, no buttons. */
+   A slim subpage header on flat navy, no photo: sized to its content,
+   breadcrumb over the headline, no buttons. The top padding clears the
+   fixed nav (12.6rem tall). */
 .hero {
-  position: relative; overflow: hidden;
-  min-height: clamp(44rem, 60vh, 64rem);
-  /* copy sits in the lower part so the house reads above it */
-  display: grid; grid-template-columns: minmax(0, 1fr); align-items: end;
-  padding: 15.6rem var(--pad) clamp(5.6rem, 8vh, 8.8rem);
+  position: relative;
+  padding: calc(12.6rem + clamp(4rem, 6vh, 7.2rem)) var(--pad) clamp(6.4rem, 9vh, 9.6rem);
+  background: var(--navy);
 }
-.hero-bg {
-  position: absolute; inset: -16% 0 0; z-index: 0; will-change: transform;
-  transform: translate3d(0, var(--parallax-y, 0px), 0);
-  background-size: cover; background-position: center;
-  animation: fadeIn 1.4s var(--ease-out) both;
-}
-.hero-bg--stone { background-image: url('../assets/images/hero-stone-house.jpg'); }
-.hero-bg--dusk  { background-image: url('../assets/images/hero-dusk-farmhouse.jpg'); }
-.hero-bg--stock { background-image: url('../assets/images/hero-stock.jpg'); }
-/* navy tint over the photo; the house still shows through */
-.hero-bg::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(120% 90% at 78% 12%, rgba(27,51,88,0.22) 0%, rgba(9,23,52,0.62) 55%, rgba(6,17,32,0.84) 100%);
-}
-/* legibility where the copy sits: bottom-left, fading out toward the house */
-.hero-bg::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    linear-gradient(0deg, rgba(6,17,32,0.86) 0%, rgba(6,17,32,0.45) 38%, rgba(6,17,32,0) 62%),
-    linear-gradient(90deg, rgba(6,17,32,0.85) 0%, rgba(6,17,32,0.5) 48%, rgba(6,17,32,0.1) 100%);
-}
-.hero-glow {
-  position: absolute; z-index: 1; top: -10%; right: 4%;
-  width: 60vw; height: 60vw; max-width: 82rem; max-height: 82rem;
-  border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(104,115,143,0.28) 0%, rgba(104,115,143,0) 62%);
-  filter: blur(1rem);
-  animation: floatGlow 16s var(--ease-io) infinite;
-}
-
-.hero-inner { position: relative; z-index: 3; max-width: var(--maxw); margin: 0 auto; width: 100%; }
+.hero-inner { max-width: var(--maxw); margin: 0 auto; width: 100%; }
 .hero-l-in { max-width: 72rem; }
 
 /* breadcrumb: where this page sits in the site */
@@ -744,6 +709,7 @@ body { margin: 0; }
 @media (max-width: 1024px) {
   .nw { height: 8.8rem; }
   #nav.solid .nw { height: 7.2rem; }
+  .hero { padding-top: 13.6rem; } /* nav 8.8rem + air */
   .logo { min-height: 4.4rem; }
 
   .nav-toggle {
@@ -807,8 +773,6 @@ body { margin: 0; }
   #nav.menu-open .nav-btn { transition-delay: .38s; }
   body.menu-open { overflow: hidden; }
 
-  .hero { padding-top: 13.6rem; }
-
   /* single-column splits */
   .story-body { grid-template-columns: minmax(0, 1fr); }
   /* expertise: photo on top, copy under it */
@@ -838,7 +802,6 @@ body { margin: 0; }
   .factors li { flex: 1 1 33%; padding: 1.6rem; }
   .factors li:nth-child(n+4) { border-top: 0.1rem solid rgba(255,255,255,0.14); }
   .factors li:nth-child(4) { border-left: 0; }
-  .hero { min-height: 40rem; padding-top: 12rem; }
 }
 
 /* ── phone (≤560) ── */
@@ -849,8 +812,8 @@ body { margin: 0; }
   #nav.solid .logo-img { --logo-h: 3.2rem; }
   .nav-toggle { margin-right: -1.2rem; }
 
-  /* hero: sized to its content on phones */
-  .hero { min-height: 0; padding-top: 11.2rem; padding-bottom: 4.8rem; }
+  /* hero: the nav is 7.2rem tall on phones */
+  .hero { padding-top: 11.2rem; padding-bottom: 4.8rem; }
   .hero h1 { margin: 1.6rem 0 2rem; }
   .crumbs li { font-size: 1.2rem; letter-spacing: 0.16em; }
   .crumbs li + li::before { margin: 0 1rem; }
@@ -895,7 +858,7 @@ body { margin: 0; }
   .faq-ans-wrap { transition: none; }
   .img-reveal::after { display: none; }
   .img-zoom { transform: none; }
-  .hero-glow, .hero-bg, .hero .reveal.in, #nav { animation: none; }
+  .hero .reveal.in, #nav { animation: none; }
   .btn { translate: none; }
   .testi-viewport { transition: none; }
   .nav-r, #nav.menu-open .nav-r, .nav-links li, .nav-btn, .nav-toggle span { transition: none; }

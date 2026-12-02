@@ -71,24 +71,6 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .img-reveal')
   .forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
 
-// Subtle parallax
-const pxEls = document.querySelectorAll('[data-parallax]');
-if (pxEls.length && !reduce) {
-  let ticking = false;
-  const apply = () => {
-    const y = window.scrollY;
-    pxEls.forEach(el => {
-      const s = parseFloat(el.dataset.parallax) || 0.12;
-      el.style.setProperty('--parallax-y', (y * s).toFixed(1) + 'px');
-    });
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(apply); }
-  }, { passive: true });
-  apply();
-}
-
 // Testimonials carousel: auto-rotate; pauses on hover, focus and hidden tabs; swipe + arrow keys
 (function () {
   const c = document.querySelector('[data-testi]'); if (!c) return;
